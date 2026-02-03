@@ -1,0 +1,18 @@
+﻿@model JobSearch_MVCApplication.Models.JobCls
+@{
+    ViewBag.Title = "CompanyHome";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>CompanyHome</h2>
+
+<div>
+    @Html.ActionLink("Insert Job Details", "JobInsert_Pageload", "JobInsert", null,
+    new { @class = "btn btn-primary" })
+</div>
+
+<div>
+    @Html.ActionLink("View Applied Users", "Admin_Pageload", "Admin", null,
+    new { @class = "btn btn-primary" })
+</div>
+

@@ -1,0 +1,66 @@
+﻿@model JobSearch_MVCApplication.Models.JobCls
+@{
+    ViewBag.Title = "JobInsert_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>JobInsert_Pageload</h2>
+<div>
+    @using (Html.BeginForm("JobInsert_Click", "JobInsert", FormMethod.Post))
+    {
+        <div>
+            <label>Job Title</label>
+            <div>
+                @Html.TextBoxFor(m => m.job_title)
+                @Html.ValidationMessageFor(m => m.job_title)
+            </div>
+        </div>
+        <div>
+            <label>Experience</label>
+            <div>
+                @Html.TextBoxFor(m => m.experience, new { type = "text", min = "0" })
+                @Html.ValidationMessageFor(m => m.experience)
+            </div>
+        </div>
+        <div>
+            <label>Skills</label>
+            <div>
+                @Html.TextBoxFor(m => m.skills)
+                @Html.ValidationMessageFor(m => m.skills)
+            </div>
+        </div>
+        <div>
+            <label>Location</label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">
+                        <i class="fa fa-map-marker-alt"></i> <!-- Font Awesome icon -->
+                    </span>
+                </div>
+                @Html.TextBoxFor(m => m.Location, new { @class = "form-control", placeholder = "Enter location" })
+                @Html.ValidationMessageFor(m => m.Location)
+            </div>
+        </div>
+        <div>
+            <label>End Date</label>
+            <div>
+                @Html.TextBoxFor(m => m.End_date, new { type = "date", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.End_date)
+            </div>
+        </div>
+        <div>
+            <label>Job Description</label>
+            <div>
+                @Html.TextAreaFor(m => m.job_desc)
+                @Html.ValidationMessageFor(m => m.job_desc)
+            </div>
+        </div>
+
+        <div>
+            <input type="submit" value="Insert" />
+            @Html.DisplayFor(m => m.jmsg)
+        </div>
+    }
+</div>
+
+

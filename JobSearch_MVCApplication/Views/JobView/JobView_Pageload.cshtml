@@ -1,0 +1,96 @@
+﻿@model JobSearch_MVCApplication.Models.JobViewModel
+@{
+    ViewBag.Title = "JobView_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Explore New Opportunities</h2>
+<br />
+@using(Html.BeginForm("JobSearch_Click","JobView",FormMethod.Post))
+            {
+                <table class="table-bordered" style="background-color:LightGray;">
+                    <tr>
+                        <td>
+                            @Html.TextBoxFor(m => m.Jobs.skills,
+                           new { @style = "width:100%;", placeholder = "Skills" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(m => m.Jobs.job_title,
+                           new { @style = "width:100%;", placeholder = "Job Title" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(m => m.Jobs.experience,
+                           new { @style = "width:100%;", placeholder = "Experience" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(m => m.Jobs.Location,
+                           new { @style = "width:100%;", placeholder = "Location" })
+                        </td>
+                        <td style="width:25%; text-align:center;">
+                            <input type="submit" value="Search" class="btn btn-primary" />
+                        </td>
+                    </tr>
+                </table>
+            }
+
+<br />
+<table class="table table-bordered table-striped table-hover">
+    <tr style="background-color:#2c3e50; color:white;">
+        <th>
+            <label>Company</label>
+        </th>
+        <th>
+            <label>Job</label>
+        </th>
+        <th>
+            <label>Experience</label>
+        </th>
+        <th>
+            <label>Skills</label>
+        </th>
+        <th>
+            <label>Location</label>
+        </th>
+        <th>
+            <label>End Date</label>
+        </th>
+        <th>
+            <label>Description</label>
+        </th>
+       <th></th>
+    </tr>
+    @foreach(var item in Model.JobSearch)
+            {
+<tr>
+    <td>
+        @Html.DisplayFor(modelItem => item.companyId)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.job_title)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.experience)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.skills)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Location)
+    </td>
+    <td>
+        @item.End_date.ToShortDateString()
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.job_desc)
+    </td>
+    <td>
+        <div>
+            @Html.ActionLink("Apply Now", "Application_Pageload", "JobApplication",
+                   new { jid = item.Job_Id, cid = item.companyId },
+                      new { @class = "btn btn-primary", style = "text-decoration:none;" })
+        </div>
+    </td>
+</tr>
+            }
+</table>
+

@@ -1,0 +1,132 @@
+﻿@model JobSearch_MVCApplication.Models.UserRegCls
+@{
+    ViewBag.Title = "UserReg_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>UserReg_Pageload</h2>
+<div>
+    @using (Html.BeginForm("UserReg_Click", "UserReg", FormMethod.Post,
+        new { enctype = "multipart/form-data" }))
+    {
+        @*PERSONAL DETAILS*@
+        <fieldset class="form-section">
+            <legend>Personal Details</legend>
+            <div>
+                <label>Name:</label>
+                <div>
+                    @Html.TextBoxFor(m => m.name)
+                    @Html.ValidationMessageFor(m => m.name)
+                </div>
+            </div>
+            <div>
+                <label>Age:</label>
+                <div>
+                    @Html.TextBoxFor(m => m.age)
+                    @Html.ValidationMessageFor(m => m.age)
+                </div>
+            </div>
+            <div>
+                <label>Address:</label>
+                <div>
+                    @Html.TextAreaFor(m => m.address)
+                    @Html.ValidationMessageFor(m => m.address)
+                </div>
+            </div>
+            <div>
+                <label>Email:</label>
+                <div>
+                    @Html.TextBoxFor(m => m.email)
+                    @Html.ValidationMessageFor(m => m.email)
+                </div>
+            </div>
+            <div>
+                <label>Phone:</label>
+                <div>
+                    @Html.TextBoxFor(m => m.phone)
+                    @Html.ValidationMessageFor(m => m.phone)
+                </div>
+            </div>
+        </fieldset>
+
+        @*EDUCATIONAL DETAILS*@
+        <fieldset>
+            <legend>Educational Details</legend>
+            <div>
+                <label>Qualification</label>
+                <div>
+                    @foreach (var items in Model.MyQual)
+                    {
+                        <label>
+                            <input type="checkbox" value="@items.Value" checked="@items.IsChecked"
+                                   name="selectedQual" id="@items.Value" />@Html.Raw(items.Text)
+                            </label>
+                        }
+                </div>
+            </div>
+        </fieldset>
+
+        @*OTHER DETAILS*@
+        <fieldset>
+            <legend>Other Details</legend>
+            <div>
+                <label>Skill:</label>
+                <div>
+                    @Html.TextBoxFor(m => m.skill)
+                    @Html.ValidationMessageFor(m => m.skill)
+                </div>
+            </div>
+            <div>
+                <label>Experience:</label>
+                <div>
+                    @Html.TextBoxFor(m => m.experience)
+                    @Html.ValidationMessageFor(m => m.experience)
+                </div>
+            </div>
+
+            <div>
+                <label>Work Status</label>
+                <div>
+                    @Html.TextBoxFor(m => m.workstatus)
+                    @Html.ValidationMessageFor(m => m.workstatus)
+                </div>
+            </div>
+            <div>
+                <label>Photo:</label>
+                <div>
+                    <input type="file" name="file" />
+                </div>
+            </div>
+            <div>
+                <label>Location</label>
+                <div>
+                    @Html.DropDownList("ddlstate", (SelectList)ViewBag.SelLocation, "----Select----",
+                   new { @class = "form-control" })
+                </div>
+            </div>
+        </fieldset>
+        <div>
+            <label>Username</label>
+            <div>
+                @Html.TextBoxFor(m => m.username)
+                @Html.ValidationMessageFor(m => m.username)
+            </div>
+        </div>
+        <div>
+            <label>Password</label>
+            <div>
+                @Html.PasswordFor(m => m.password)
+            </div>
+            <div>
+                <label>Confirm Password</label>
+                <div>
+                    @Html.PasswordFor(m => m.cpassword)
+                    @Html.ValidationMessageFor(m => m.cpassword)
+                </div>
+            </div>
+        </div>
+        <input type="submit" value="Insert" />
+        @Html.DisplayFor(m => m.usermsg)
+    }
+</div>
+

@@ -1,0 +1,71 @@
+﻿@model JobSearch_MVCApplication.Models.CompanyCls
+@{
+    ViewBag.Title = "Company_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Company_Pageload</h2>
+
+<div>
+    @using (Html.BeginForm("Company_Click", "Company", FormMethod.Post))
+    {
+        <div>
+            <label>Name:</label>
+            <div>
+                @Html.TextBoxFor(m => m.name)
+                @Html.ValidationMessageFor(m => m.name)
+            </div>
+        </div>
+        <div>
+            <label>Phone:</label>
+            <div>
+                @Html.TextBoxFor(m => m.phone)
+                @Html.ValidationMessageFor(m => m.phone)
+            </div>
+        </div>
+        <div>
+            <label>Email:</label>
+            <div>
+                @Html.TextBoxFor(m => m.email)
+                @Html.ValidationMessageFor(m => m.email)
+            </div>
+        </div>
+        <div>
+            <label>Address:</label>
+            <div>
+                @Html.TextBoxFor(m => m.address)
+                @Html.ValidationMessageFor(m => m.address)
+            </div>
+        </div>
+        <div>
+            <label>Web Address:</label>
+            <div>
+                @Html.TextBoxFor(m => m.webaddress)
+                @Html.ValidationMessageFor(m => m.webaddress)
+            </div>
+        </div>
+        <div>
+            <label>Username:</label>
+            <div>
+                @Html.TextBoxFor(m => m.username)
+                @Html.ValidationMessageFor(m => m.username)
+            </div>
+        </div>
+        <div>
+            <label>Password:</label>
+            <div>
+                @Html.PasswordFor(m => m.password)
+            </div>
+        </div>
+        <div>
+            <label>Confirm Password:</label>
+            <div>
+                @Html.PasswordFor(m => m.cpassword)
+                @Html.ValidationMessageFor(m => m.cpassword)
+            </div>
+        </div>
+        <input type="submit" value="Insert" />
+        @Html.DisplayFor(m => m.adminmsg)
+    }
+</div>
+

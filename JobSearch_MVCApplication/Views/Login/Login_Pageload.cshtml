@@ -1,0 +1,31 @@
+﻿@model JobSearch_MVCApplication.Models.LoginCls
+@{
+    ViewBag.Title = "Login_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Login_Pageload</h2>
+<div>
+    @using (Html.BeginForm("Login_Click", "Login", FormMethod.Post))
+    {
+        <div>
+            <label>Username:</label>
+            <div>
+                @Html.TextBoxFor(m => m.username)
+                @Html.ValidationMessageFor(m => m.username)
+            </div>
+        </div>
+        <div>
+            <label>Password:</label>
+            <div>
+                @Html.PasswordFor(m => m.password)
+                @Html.ValidationMessageFor(m => m.password)
+            </div>
+        </div>
+        <div>
+            <input type="submit" value="Login" />
+            @Html.DisplayFor(m => m.msg)
+        </div>
+    }
+</div>
+

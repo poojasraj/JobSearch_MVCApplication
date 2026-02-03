@@ -1,0 +1,42 @@
+﻿@model List<JobSearch_MVCApplication.Models.AppliedUsersViewModel>
+@{
+    ViewBag.Title = "Admin_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Applications Received</h2>
+@if(Model == null)
+            {
+                <p>No Applications Yet!...</p>
+            }
+            else
+            {
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Job Title</th>
+                            <th>Applied on</th>
+                            <th>Resume</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach(var item in Model)
+                {
+                           <tr>
+                               <td>@item.Name</td>
+                               <td>@item.Email</td>
+                               <td>@item.Phone</td>
+                               <td>@item.Job_title</td>
+                               <td>@item.Appln_Date.ToShortDateString()</td>
+                               <td>
+                                   <a href="@Url.Content(item.Resume)" target="_blank">View Resume</a>
+                               </td>
+                           </tr>
+                }
+                    </tbody>
+                </table>
+            }
+

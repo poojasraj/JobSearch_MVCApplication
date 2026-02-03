@@ -1,0 +1,149 @@
+﻿@model JobSearch_MVCApplication.Models.JobApplnCls
+@{
+    ViewBag.Title = "Application_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="job-card">
+    <h4>Job Details</h4>
+    <hr />
+    <table>
+        <tr>
+            <td colspan="2" style="text-align:center;">
+                <b><i>@Html.DisplayFor(m => m.JobInfo.job_title)</i></b>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:center;">
+                <b><i>@Html.DisplayFor(m => m.JobInfo.job_desc)</i></b>
+            </td>
+        </tr>
+        <tr>
+            <td><b>Company Id:</b></td>
+            <td>@Html.DisplayFor(m => m.JobInfo.companyId)</td>
+        </tr>
+        <tr>
+            <td><b>Job:</b></td>
+            <td>@Html.DisplayFor(m => m.JobInfo.Job_Id)</td>
+        </tr>
+        <tr>
+            <td><b>Experience:</b></td>
+            <td>@Html.DisplayFor(m => m.JobInfo.experience)</td>
+        </tr>
+        <tr>
+            <td><b>Skills:</b></td>
+            <td>@Html.DisplayFor(m => m.JobInfo.skills)</td>
+        </tr>
+        <tr>
+            <td><b>Location:</b></td>
+            <td>@Html.DisplayFor(m => m.JobInfo.Location)</td>
+        </tr>
+
+    </table>
+
+    <br />
+    @using (Html.BeginForm("Application_Click", "JobApplication", FormMethod.Post,
+        new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.User_Id)
+        @Html.HiddenFor(m => m.Job_Id)
+        @Html.HiddenFor(m => m.Company_Id)
+        <table>
+            <tr>
+                <td>Add Resume:</td>
+                <td>
+                    @Html.TextBox("file", "", new { type = "file" })
+                </td>
+            </tr>
+            <tr>
+                @if (ViewBag.isapplied == true)
+                {
+                    <td>
+                        <input id="Button1" type="button" value="Already Applied"
+                               class="button" style="text-align:center" disabled />
+                    </td>
+                }
+                else
+                {
+                    <td>
+                        <input id="Submit1" type="submit" value="Submit Your Application"
+                               class="button" style="text-align:center" />
+                    </td>
+                }
+            </tr>
+        </table>
+    }
+
+
+
+</div>
+
+<style>
+    body {
+        background-color: #5fa6a6; 
+    }
+
+    .job-card {
+        width: 430px;
+        margin: 80px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        font-size: 14px;
+    }
+
+        .job-card h4 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .job-card table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .job-card td {
+            padding: 8px 5px;
+            vertical-align: top;
+        }
+
+            .job-card td:first-child {
+                font-weight: 600;
+                width: 40%;
+                color: #333;
+            }
+
+        .job-card hr {
+            margin: 15px 0;
+        }
+
+    input[type="file"] {
+        width: 100%;
+    }
+
+    .button {
+        width: 100%;
+        background-color: #1e40ff;
+        color: #fff;
+        border: none;
+        padding: 10px;
+        font-weight: 600;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+        .button:hover {
+            background-color: #172fd1;
+        }
+
+        .button:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+</style>
+
+
+
